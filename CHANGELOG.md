@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Engine pin bumped harper-ls 3.0.0 to 3.3.0 (asset sizes re-derived from the live release
+  manifest; `HARPER_PIN_TEST=1` verifies). Existing installs pick it up on the next explicit
+  **Install Harper**; users with `HARPER_LS_PATH` set are unaffected.
+
 ## [0.3.1] - 2026-11-21
 
 ### Added

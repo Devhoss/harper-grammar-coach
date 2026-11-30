@@ -10,7 +10,7 @@ subprocess, not a cloud API.
 | | |
 |---|---|
 | Type | Unified Hermes plugin (agent + dashboard API + Desktop surface) |
-| Engine | `harper-ls` v3.0.0 over LSP/stdio, one resident process, reaped after 10 idle minutes |
+| Engine | `harper-ls` v3.3.0 over LSP/stdio, one resident process, reaped after 10 idle minutes |
 | Networks | One: the pinned `harper-ls` release download, and only when you press **Install Harper** |
 | License | MIT (this plugin) · Apache-2.0 (Harper, see [NOTICE](NOTICE)) |
 
@@ -63,7 +63,7 @@ once, on purpose:
 That downloads the pinned release asset for your platform (~13–14 MB compressed), checks its
 exact byte size against the release manifest, extracts the executable, and drops it into the
 plugin's `vendor/` directory. The response reports which binary and version it installed.
-The pin lives in `harper_ls.py` (currently **harper-ls v3.0.0**), so a fresh install always
+The pin lives in `harper_ls.py` (currently **harper-ls v3.3.0**), so a fresh install always
 fetches the version this repository pins — new users get v3.0.0 on first
 Install Harper, not whatever happened to be current when you installed.
 Skip the download entirely if you already have a binary — see *Using your own harper-ls*.
@@ -173,7 +173,7 @@ back up.
 ### What Harper itself will not tell you
 
 The engine is Harper (`harper-ls`), and the plugin shows what Harper returns — no more.
-Measured on harper-ls 3.0.0: `Thiss is a sentenc whit two mistaks` produces three
+Measured on harper-ls 3.3.0: `Thiss is a sentenc whit two mistaks` produces three
 suggestions, but `This are a simple test.` and `There is many reasons why this happens.`
 produce nothing at all, because Harper's agreement rules cover pronoun-plus-*be*
 (`I is ready.`, `He are working.`) and a bare plural (`There is dogs.`), not
@@ -208,7 +208,7 @@ Agent half and its provenance record. The shared Desktop half remains while anot
 still has the package installed; Hermes removes it when no installed profile supplies it and
 the Desktop plugin inventory is reconciled.
 
-`harper_ls.py` owns the engine version pin (currently v3.0.0), so a plugin update can move
+`harper_ls.py` owns the engine version pin (currently v3.3.0), so a plugin update can move
 to a different `harper-ls` release. A plugin update alone does **not** replace a resident
 binary: press **Install Harper** again after updating to fetch the newly pinned release —
 it checks the size, replaces `vendor/`, and the next engine start picks it up. `vendor/` is gitignored
